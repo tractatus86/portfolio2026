@@ -4,7 +4,7 @@
 .aw-bar{display:flex;align-items:baseline;gap:16px;margin:clamp(48px,7vw,120px) 0 var(--s1);font:400 13px/1.5 var(--mono);color:var(--ink)}
 .aw-bar button{font:inherit;color:var(--mut);background:none;border:0;padding:0;cursor:pointer}
 .aw-bar button:hover{color:var(--ink)}
-.aw-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:1px;margin:0 calc(var(--pad) * -1);background:#fff;transition:margin-right .28s ease}
+.aw-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:1px;margin:0 calc(var(--pad) * -1);background:#fff}
 .aw-t{display:block;position:relative;padding:0;margin:0;border:0;background:#eee;aspect-ratio:1/1;cursor:pointer;overflow:hidden}
 .aw-t img{width:100%;height:100%;object-fit:cover;display:block;font-size:10px;color:#888}
 .aw-t::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 var(--ink)}
@@ -15,10 +15,11 @@
 .aw-tip.on{opacity:1}
 .aw-tip b{display:block;font:700 14px/1.3 var(--label);letter-spacing:.01em}
 .aw-tip i{display:block;font:400 11.5px/1.4 var(--mono);font-style:normal;color:var(--mut);margin-top:3px}
-.aw-p{position:fixed;z-index:25;top:var(--aw-top,0px);right:0;bottom:0;width:360px;background:#fff;box-shadow:-1px 0 0 #e3e3e3;display:flex;flex-direction:column;
-transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
-.aw-p.on{transform:none;visibility:visible;transition:transform .28s ease}
-.aw-pi{flex:none;height:min(360px,46vh);background:#f4f4f4;display:flex;align-items:center;justify-content:center}
+.aw-p{position:fixed;z-index:25;top:calc(var(--aw-top,0px) + 20px);right:20px;width:340px;max-height:calc(100vh - var(--aw-top,0px) - 40px);border-radius:14px;overflow:hidden;
+background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 10px 40px #0003,inset 0 0 0 1px #fff8;display:flex;flex-direction:column;
+opacity:0;transform:translateY(8px) scale(.98);visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+.aw-p.on{opacity:1;transform:none;visibility:visible;transition:opacity .2s ease,transform .2s ease}
+.aw-pi{flex:none;height:min(320px,42vh);background:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;padding:12px}
 .aw-pi img{max-width:100%;max-height:100%;object-fit:contain}
 .aw-pb{flex:1;overflow:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px}
 .aw-pd{font:700 17px/1.35 var(--label);letter-spacing:.01em;margin:0}
@@ -27,19 +28,17 @@ transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visi
 .aw-pc a{color:var(--ink)}
 .aw-po{align-self:flex-start;margin-top:6px;font:500 14px/1 var(--label);padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff}
 .aw-po:hover{background:#333}
-.aw-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:999px;background:#fffe;color:var(--ink);font:400 22px/1 var(--label);cursor:pointer}
+.aw-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.8);color:var(--ink);font:400 22px/1 var(--label);cursor:pointer}
 .aw-x:hover{background:var(--ink);color:#fff}
 .aw-po:focus-visible,.aw-x:focus-visible,.aw-bar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .aw-n{font:400 12.5px var(--mono);color:var(--mut);margin:0}
-body.aw-open .aw-wall{margin-right:calc(360px - var(--pad))}
 @media (max-width:760px){
 .aw-wall{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
-.aw-p{top:auto;left:0;width:auto;height:42vh;height:42svh;box-shadow:0 -1px 0 #e3e3e3;flex-direction:row;transform:translateY(100%)}
+.aw-p{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:40vh;height:40svh;flex-direction:row}
 .aw-pi{width:38%;height:auto}
 .aw-pb{padding:14px 16px 16px;gap:8px}.aw-pd{font-size:15px;padding-right:30px}
-body.aw-open .aw-wall{margin-right:calc(var(--pad) * -1)}
-body.aw-open{padding-bottom:44svh}
 .aw-tip{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.aw-p{background:rgba(255,255,255,.94)}}
 @media (prefers-reduced-motion:reduce){.aw-p,.aw-p.on,.aw-wall{transition:none}}
 </style></head>
 <body>
