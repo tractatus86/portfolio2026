@@ -179,7 +179,7 @@ body:has(.contact:not(.cta)) .ft{background:#fff;color:#8a8a8a}
 /* theme/proposal text boxes reflow like T9: one column flow, no grid rows, no gap at wide windows */
 .cols2{display:block;columns:2 420px;column-gap:var(--s2);max-width:1500px}
 .cols2 .pair{break-inside:avoid;max-width:none;display:block}.cols2 .pair h2{margin:0 0 6px}
-.th-head{grid-template-columns:minmax(0,1fr) auto}.th-head>div{max-width:760px}.th-head .lead{max-width:62ch}
+.th-head{grid-template-columns:minmax(0,1fr) auto}.th-head>div{max-width:760px}.th-head .lead{max-width:62ch}@media (max-width:600px){.th-head{grid-template-columns:1fr}}
 .sheet.mont{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,230px);grid-auto-flow:dense;gap:var(--s1);max-width:1300px}
 .mont .cell{display:flex;flex-direction:column;min-height:0}.mont .cell img{flex:1 1 auto;min-height:0;height:100%;aspect-ratio:auto}
 .mont .cell:nth-child(1){grid-column:span 2;grid-row:span 2}.mont .cell:nth-child(2){grid-row:span 2}.mont .cell:nth-child(5){grid-column:span 2}
